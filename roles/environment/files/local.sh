@@ -1,5 +1,7 @@
 # shellcheck shell=sh
 
+export AIOHTTP_USE_SYSTEM_DEPS=1
+
 export EDITOR=vim
 
 # https://wiki.archlinux.org/title/Visual_Studio_Code#Unable_to_move_items_to_trash
