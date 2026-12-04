@@ -1,0 +1,28 @@
+[alias]
+	commit-continue = !git commit -eF .git/COMMIT_EDITMSG
+	lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+[commit]
+	gpgsign = true
+[core]
+	pager = less -FRX
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	process = git-lfs filter-process
+	required = true
+	smudge = git-lfs smudge -- %f
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
+[pager]
+	diff = diff-highlight | less -FRX
+	log = diff-highlight | less -FRX
+	show = diff-highlight | less -FRX
+[pull]
+	ff = only
+[tag]
+	gpgSign = true
+[user]
+	email = lubomir.kucera.jr@gmail.com
+	name = Ľubomír Kučera
+	signingkey = ~/.ssh/id_ed25519

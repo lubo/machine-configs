@@ -6,3 +6,12 @@
     group: "{{ user }}"
     owner: "{{ user }}"
     mode: preserve
+
+- name: Copy user files
+  become: true
+  ansible.builtin.copy:
+    dest: "{{ home }}/"
+    src: "{{ user }}/"
+    group: "{{ user }}"
+    owner: "{{ user }}"
+    mode: preserve
